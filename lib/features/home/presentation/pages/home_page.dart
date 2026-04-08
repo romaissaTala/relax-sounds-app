@@ -16,7 +16,6 @@ import '../widgets/featured_banner.dart';
 import '../widgets/category_chips.dart';
 import '../widgets/shimmer_grid.dart';
 
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -39,9 +38,8 @@ class _HomeView extends StatelessWidget {
         // Watch player to change background color
         final currentSound =
             context.select((PlayerBloc b) => b.state.currentSound);
-        final palette =
-            AppColors.soundPalettes[currentSound?.category] ??
-                [AppColors.background, AppColors.surfaceDark];
+        final palette = AppColors.soundPalettes[currentSound?.category] ??
+            [AppColors.background, AppColors.surfaceDark];
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 800),
@@ -84,16 +82,15 @@ class _HomeView extends StatelessWidget {
                         delegate: SliverChildBuilderDelegate(
                           (ctx, i) => SoundCard(
                             sound: state.sounds[i],
-                          ).animate(delay: (i * 50).ms)
-                              .fadeIn()
-                              .slideY(begin: 0.3, curve: Curves.easeOut),
+                          ).animate(delay: (i * 50).ms).fadeIn()
+                           .slideY(begin: 0.3, curve: Curves.easeOut),
                           childCount: state.sounds.length,
                         ),
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount:   2,
+                          crossAxisCount: 2,
                           crossAxisSpacing: 12,
-                          mainAxisSpacing:  12,
+                          mainAxisSpacing: 12,
                           childAspectRatio: 0.9,
                         ),
                       ),
@@ -105,8 +102,7 @@ class _HomeView extends StatelessWidget {
                           padding: const EdgeInsets.all(32),
                           child: Column(
                             children: [
-                              const Text('😕',
-                                  style: TextStyle(fontSize: 48)),
+                              const Text('😕', style: TextStyle(fontSize: 48)),
                               const SizedBox(height: 16),
                               Text(
                                 state.message,
@@ -161,11 +157,22 @@ class _HomeView extends StatelessWidget {
               ),
             ],
           ),
+
+          // Circular profile image
           GlassContainer(
-            padding:      const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(3), // Thin border effect
             borderRadius: BorderRadius.circular(50),
-            child: Image.asset('assets/images/splash_icon.png',
-                width: 40, height: 40),
+            child: ClipRRect(
+              // ← ADD THIS
+              borderRadius:
+                  BorderRadius.circular(50), // Same radius as container
+              child: Image.asset(
+                'assets/images/profile.jpg',
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover, // ← ADD THIS to cover the area properly
+              ),
+            ),
           ),
         ],
       ),

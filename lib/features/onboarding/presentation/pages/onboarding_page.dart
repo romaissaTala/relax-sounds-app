@@ -18,7 +18,7 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
-  
+
   final List<_OnboardingData> _pages = [
     _OnboardingData(
       title: 'Relax',
@@ -55,7 +55,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   isActive: _currentPage == index,
                 ),
               ),
-              
+
               // Skip button
               Positioned(
                 top: 8,
@@ -71,7 +71,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   ),
                 ),
               ),
-              
+
               // Bottom controls
               Positioned(
                 bottom: 40,
@@ -98,9 +98,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         ),
                       ),
                     ),
-                    
+
                     const SizedBox(height: 32),
-                    
+
                     // Next / Get Started button
                     ElevatedButton(
                       onPressed: () {
@@ -111,7 +111,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           );
                         } else {
                           // Save onboarding complete
-                          context.read<OnboardingBloc>()
+                          context
+                              .read<OnboardingBloc>()
                               .add(const CompleteOnboardingEvent());
                           context.go('/home');
                         }
@@ -136,7 +137,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 class _OnboardingPageItem extends StatelessWidget {
   final _OnboardingData data;
   final bool isActive;
-  
+
   const _OnboardingPageItem({required this.data, required this.isActive});
 
   @override
@@ -150,25 +151,25 @@ class _OnboardingPageItem extends StatelessWidget {
               .animate()
               .fadeIn(duration: 400.ms)
               .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1)),
-        
+
         const SizedBox(height: 40),
-        
-        // Title
+
         Text(
           data.title,
           style: GoogleFonts.outfit(
             fontSize: 38,
             fontWeight: FontWeight.w700,
-            color: Colors.white,
+            // REMOVED: color: Colors.white,
             // Pink shimmer like in the design
-            foreground: Paint()..shader = const LinearGradient(
-              colors: [Color(0xFFFF6B9D), Color(0xFFC44FFF)],
-            ).createShader(const Rect.fromLTWH(0, 0, 200, 70)),
+            foreground: Paint()
+              ..shader = const LinearGradient(
+                colors: [Color(0xFFFF6B9D), Color(0xFFC44FFF)],
+              ).createShader(const Rect.fromLTWH(0, 0, 200, 70)),
           ),
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         // Subtitle
         Text(
           data.subtitle,

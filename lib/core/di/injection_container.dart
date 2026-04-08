@@ -96,7 +96,7 @@ Future<void> setupDependencies() async {
     () => SleepReflectionBloc(sessionsBox: Hive.box('sleep_sessions')),
   );
 
-  // ────────────────────────────────────────────────────────────
+  // ────────────────────────────────────────────────RE────────────
   // BLoCs — singleton: lives for the entire app lifetime
   // PlayerBloc must be singleton so audio keeps playing while
   // the user navigates between pages

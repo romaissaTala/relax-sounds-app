@@ -21,7 +21,7 @@ class FeaturedBanner extends StatelessWidget {
       child: GestureDetector(
         onTap: () => context.push('/player/${sound.id}', extra: sound),
         child: Container(
-          height: 160,
+          // Let it wrap content based on title length
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: LinearGradient(
@@ -51,17 +51,18 @@ class FeaturedBanner extends StatelessWidget {
                   child: Text(
                     sound.emoji,
                     style: const TextStyle(fontSize: 100),
-                  ).animate(onPlay: (c) => c.repeat())
+                  )
+                      .animate(onPlay: (c) => c.repeat())
                       .shimmer(duration: 3.seconds, color: Colors.white24),
                 ),
               ),
 
-              // Content
+              // Content with proper padding
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min, // This allows expansion
                   children: [
                     // "FEATURED" badge
                     Container(
@@ -84,32 +85,43 @@ class FeaturedBanner extends StatelessWidget {
 
                     const SizedBox(height: 8),
 
+                    // Title - EXPANDABLE (up to 3 lines)
                     Text(
                       sound.name,
                       style: GoogleFonts.outfit(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
+                        height: 1.2, // Tighter line height
                       ),
+                      maxLines: 3, // Allow up to 3 lines for title
+                      overflow: TextOverflow.ellipsis,
                     ),
 
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 8), // Slightly more space
 
-                    Text(
-                      sound.description.isEmpty
-                          ? 'Tap to play'
-                          : sound.description,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.outfit(
-                        fontSize: 13,
-                        color: Colors.white70,
+                    // Description - FIXED (single line with ellipsis)
+                    Container(
+                      constraints: const BoxConstraints(
+                        maxHeight: 20, // Fixed height for description
+                      ),
+                      child: Text(
+                        sound.description.isEmpty
+                            ? 'Tap to play'
+                            : sound.description,
+                        style: GoogleFonts.outfit(
+                          fontSize: 13,
+                          color: Colors.white70,
+                          height: 1.2, // Match line height
+                        ),
+                        maxLines: 1, // Force single line
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
                     const SizedBox(height: 12),
 
-                    // Play button row
+                    // Play button row - FIXED
                     BlocBuilder<PlayerBloc, PlayerState>(
                       buildWhen: (p, c) =>
                           p.currentSound?.id != c.currentSound?.id ||
